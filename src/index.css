@@ -1,116 +1,145 @@
-@import url('https://fonts.googleapis.com/css2?family=Mulish:ital@1&display=swap');
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Mulish', sans-serif;
+:root {
+  --green: #0b6e4f;
+  --green-d: #08583f;
+  --ink: #17252a;
+  --muted: #4b5b60;
+  --bg: #f5f7f6;
+  --line: #dfe5e2;
+  --map: #e9ece8;
 }
 
-.navbar {
-  background-color: #fff !important;
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  font: 18px/1.5 "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+a { color: inherit; }
+a:focus-visible { outline: 3px solid #f2b705; outline-offset: 3px; border-radius: 6px; }
+img { display: block; max-width: 100%; }
+address { font-style: normal; }
+svg.i { width: 1em; height: 1em; flex: none; }
+/* Ce se vede în locul pozei dacă nu s-a putut încărca nici după reîncercări */
+.img-fallback {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  width: 100%; height: 100%; padding: 16px;
+  background: var(--map); color: var(--muted); font-size: 16px; line-height: 1.35;
+}
+.w { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+/* ---------- Hartă + fișă ---------- */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 680px;
+  max-height: 980px;
+  background: var(--map);
+  overflow: hidden;
+}
+/* Harta e trasă în sus cu 160px ca să ascundă caseta Google din colțul stânga sus */
+.mapbox { position: absolute; inset: 0; overflow: hidden; }
+.mapbox iframe {
+  position: absolute; left: 0; top: -160px;
+  width: 100%; height: calc(100% + 160px);
+  border: 0; display: block;
 }
 
-.navbar-brand {
-  font-size: 1.9rem !important;
-  color: #3498db !important;
+.card {
+  position: absolute;
+  left: clamp(16px, 4vw, 64px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(440px, calc(100% - 32px));
+  background: #fff;
+  border-radius: 20px;
+  padding: 30px 30px 26px;
+  box-shadow: 0 24px 60px -16px rgba(10, 40, 30, .38), 0 0 0 1px rgba(10, 40, 30, .05);
+}
+.card h1 { margin-bottom: 22px; }
+.card h1 span { display: block; }
+.kick { color: var(--green); font-weight: 500; font-size: 17px; line-height: 1.4; }
+.name { font-weight: 800; font-size: 36px; line-height: 1.02; letter-spacing: -.01em; margin: 6px 0 4px; }
+.what { font-size: 21px; font-weight: 500; color: var(--muted); line-height: 1.25; }
+
+.tel {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  background: var(--green); color: #fff; text-decoration: none;
+  font-weight: 800; font-size: clamp(30px, 8vw, 38px); line-height: 1;
+  padding: 18px 12px; border-radius: 14px; white-space: nowrap;
+}
+.tel:hover { background: var(--green-d); color: #fff; }
+.route {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  margin-top: 10px; border: 2px solid var(--green); color: var(--green);
+  text-decoration: none; font-weight: 700; font-size: 19px; padding: 13px; border-radius: 14px;
+}
+.route:hover { background: #eef6f2; color: var(--green); }
+.adr { margin-top: 16px; color: var(--muted); font-size: 17px; }
+.prog { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.prog h2 { font-size: 15px; font-weight: 500; color: var(--muted); margin-bottom: 4px; }
+.prog p { font-size: 19px; line-height: 1.55; }
+.prog b, .contact b { font-weight: 700; }
+
+/* ---------- Secțiuni ---------- */
+section { padding: 84px 0; }
+h2.t { font-weight: 800; font-size: clamp(28px, 4vw, 40px); letter-spacing: -.01em; margin-bottom: 10px; }
+.sub { color: var(--muted); max-width: 52ch; margin-bottom: 30px; }
+
+.prod { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.prod article { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+.prod img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--map); }
+.prod img.top { object-position: 50% 20%; }
+.prod .img-fallback { aspect-ratio: 4 / 5; height: auto; }
+.prod h3 { font-size: 22px; font-weight: 700; padding: 18px 20px 4px; }
+.prod p { font-size: 17px; color: var(--muted); padding: 0 20px 22px; }
+
+.trust {
+  display: flex; flex-wrap: wrap; gap: 12px 40px;
+  margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--line); font-size: 18px;
+}
+.trust b { font-weight: 700; }
+.trust a { color: var(--green); font-weight: 500; }
+
+#galerie { background: #fff; }
+.gal { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 320px; grid-auto-flow: dense; gap: 10px; }
+.gal a { display: block; border-radius: 12px; overflow: hidden; background: var(--map); text-decoration: none; }
+.gal img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.gal a:hover img { transform: scale(1.03); }
+.gal .wide { grid-column: span 2; }
+
+.contact { background: var(--ink); color: #e2ebe7; padding: 64px 0; }
+.contact .w { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 34px; align-items: start; }
+.contact h2 { font-size: 16px; font-weight: 500; color: #9fb5ad; margin-bottom: 8px; }
+.contact .big { font-weight: 800; font-size: clamp(34px, 5vw, 46px); color: #fff; text-decoration: none; line-height: 1; white-space: nowrap; }
+.contact a { color: #fff; }
+.contact p, .contact address { font-size: 19px; line-height: 1.55; }
+.foot { background: #101b1f; color: #8ea39b; font-size: 15px; padding: 20px 0; }
+
+/* ---------- Tabletă ---------- */
+@media (max-width: 980px) {
+  .gal { grid-auto-rows: 240px; }
+  .contact .w { grid-template-columns: 1fr 1fr; }
+  .contact .w > div:first-child { grid-column: span 2; }
 }
 
-.navbar a {
-  font-size: 1.3rem;
-  text-transform: capitalize;
-}
-
-.menu_active {
-  font-weight: bold;
-  border-bottom: 1px solid #565387;
-}
-
-.navbar a:hover {
-  color: #3498db !important;
-  border-bottom: 2px solid #565387;
-}
-
-@media (max-width: 991px) {
-  .navbar-brand {
-    font-size: 1.5rem !important;
+/* ---------- Telefon și tabletă în picioare: harta sus, fișa dedesubt ---------- */
+@media (max-width: 980px) {
+  .hero { height: auto; min-height: 0; max-height: none; overflow: visible; background: var(--bg); }
+  .mapbox { position: relative; height: 52vh; min-height: 320px; }
+  .card {
+    position: relative; left: auto; top: auto; transform: none;
+    margin: -36px auto 0; width: min(560px, calc(100% - 24px)); padding: 24px 20px 22px;
   }
-
-  .menu_active {
-    font-weight: bold;
-    border-bottom: none;
-  }
 }
 
-/* ===============================
-    # Landing Home Page  
-==================================*/
-#header {
-  width: 100%;
-  height: 80vh;
-  border-bottom: none;
-}
-
-#header h1 {
-  margin: 0 0 10px 0;
-  font-size: 48px;
-  font-weight: 700;
-  color: black;
-}
-
-#header .brand-name {
-  color: #3498db;
-}
-
-#header h2 {
-  color: #484848;
-  font-size: 24px;
-}
-
-#header .btn-get-started {
-  font-weight: 500;
-  font-size: 16px;
-  letter-spacing: 1px;
-  display: inline-block;
-  padding: 10px 30px;
-  border-radius: 50px;
-  transition: 0.5s;
-  border: 2px solid #3498db;
-  text-decoration: none;
-}
-
-#header .btn-get-started:hover {
-  background-color: #3498db;
-  color: #fff;
-}
-
-.header-img {
-  text-align: right;
-}
-
-/* already animated svg available */
-#header .animated {
-  animation: up-down 2.5s ease-in-out infinite alternate-reverse both;
-}
-
-
-@-webkit-keyframes up-down {
-  0% {
-    transform: translateY(10px);
-  }
-  100% {
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes up-down {
-  0% {
-    transform: translateX(10px);
-  } 
-  100% {
-    transform: translateY(-10px);
-  }
-}
-
-#coverImg {
-  object-fit: cover;
+@media (max-width: 760px) {
+  .name { font-size: 32px; }
+  .prod { grid-template-columns: 1fr; }
+  .gal { grid-template-columns: 1fr 1fr; grid-auto-rows: 220px; }
+  .contact .w { grid-template-columns: 1fr; gap: 26px; }
+  .contact .w > div:first-child { grid-column: auto; }
+  section { padding: 60px 0; }
 }

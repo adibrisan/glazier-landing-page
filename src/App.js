@@ -1,29 +1,19 @@
-import React from 'react';
-import "bootstrap/dist/css/bootstrap.min.css";
-import "bootstrap/dist/js/bootstrap.bundle";
-// import "bootstrap/js/src/collapse";
-// import "bootstrap/js/src/dropdown";
-import { Switch, Route, Redirect } from 'react-router-dom'
-import Home from './Components/Home'
-import About from './Components/About'
-import Contact from './Components/Contact'
-import Services from './Components/Services'
-import Navbar from './Components/Navbar'
+import React from "react";
+import { Switch, Route, Redirect } from "react-router-dom";
+import Home from "./Components/Home";
 
-
+// Totul e acum pe o singură pagină. Adresele vechi rămân valide
+// și duc la secțiunea potrivită, ca să nu se piardă linkuri din Google.
 const App = () => {
   return (
-    <>
-		<Navbar />
-		<Switch>
-			<Route exact path="/" component={Home} />
-			<Route exact path="/services" component={Services} />
-			<Route exact path="/about" component={About} />
-			<Route exact path="/contact" component={Contact} />
-			<Redirect to="/" />
-		</Switch>
-    </>
-  )
-}
+    <Switch>
+      <Route exact path="/" component={Home} />
+      <Redirect exact from="/services" to={{ pathname: "/", hash: "#produse" }} />
+      <Redirect exact from="/about" to="/" />
+      <Redirect exact from="/contact" to={{ pathname: "/", hash: "#contact" }} />
+      <Redirect to="/" />
+    </Switch>
+  );
+};
 
-export default App
+export default App;
