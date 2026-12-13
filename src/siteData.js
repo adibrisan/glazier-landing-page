@@ -14,8 +14,8 @@ export const MAP_EMBED_URL =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1400!2d21.8799736!3d45.3187373!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x474fd70743a06e8b%3A0x8b571224fdcbeb72!2sGeamuri%20Resita-Geamgiu%20Costel%20Brisan!5e0!3m2!1sro!2sro!4v1765620000000!5m2!1sro!2sro";
 
 export const SCHEDULE = [
-  { days: "Luni – Vineri", hours: "8 – 16" },
-  { days: "Sâmbătă", hours: "8 – 12" },
+  { days: "Luni – Vineri", hours: "9 – 16" },
+  { days: "Sâmbătă", hours: "10 – 12" },
   { days: "Duminică", hours: "– închis" },
 ];
 
